@@ -1,5 +1,5 @@
 // Subir el número en cada cambio de la app para que el celular tome la versión nueva.
-const CACHE = 'paralelos-v1', ENTRADA = 'paralelos-entrada';
+const CACHE = 'paralelos-v2', ENTRADA = 'paralelos-entrada';
 const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icono-192.png', 'icono-512.png', 'uso.js', 'solicitudes.js', 'pdf.min.js', 'pdf.worker.min.js'];
 
 self.addEventListener('install', e => {

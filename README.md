@@ -3,7 +3,7 @@
 App para guardar planos, imágenes, 3D, documentos, notas y enlaces de los proyectos paralelos de Andrés. Este repositorio solo tiene el código; los datos están en un repositorio privado.
 
 - App: https://handeress.github.io/Paralelos/ (`?demo`: datos inventados, no guarda).
-- Formas de subir: botón Subir (varios a la vez), Foto, Nota o enlace; Compartir → Paralelos en Android (`share_target`, lo recibe `sw.js`); arrastrar o Ctrl+V en el PC; Claude con `herramientas/paralelos.py`.
+- Formas de subir: botón Subir (varios a la vez), Foto, Nota o enlace; Compartir → Paralelos en Android (`share_target`, lo recibe `sw.js`); arrastrar o Ctrl+V en el PC; Claude con `herramientas/paralelos.py`; otra IA deja el archivo en `paralelos/entrada/<proyecto>/` del repositorio privado y GitHub lo registra.
 - La app escribe solo `paralelos/app/` (`datos.json` y `archivos/<id>/`); Claude, solo `paralelos/claude/`. Las dos listas se unen ítem por ítem: gana el `mod` más nuevo; `borrados` evita que vuelva lo borrado.
 - El estado y lo que sigue de cada proyecto no están aquí: su dueña es la pestaña "Proyectos paralelos" de la hoja Pendientes.
 - Todo se guarda primero en el aparato y sube después. Máximo 40 MB por archivo; las fotos grandes bajan a 2600 px, lo demás queda idéntico.
@@ -13,3 +13,4 @@ App para guardar planos, imágenes, 3D, documentos, notas y enlaces de los proye
 
 ## Versiones
 - 1.0 (27/12/2026): primera versión.
+- 1.1 (27/12/2026): buzón para otra IA y botón que copia el texto para pegarle.
