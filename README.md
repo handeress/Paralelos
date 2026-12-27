@@ -14,3 +14,4 @@ App para guardar planos, imágenes, 3D, documentos, notas y enlaces de los proye
 ## Versiones
 - 1.0 (27/12/2026): primera versión.
 - 1.1 (27/12/2026): buzón para otra IA y botón que copia el texto para pegarle.
+- 1.2 (27/12/2026): sin el botón que copiaba el texto para otra IA (lo pidió Andrés); el buzón sigue y sus instrucciones están en `paralelos/entrada/LEEME.md`.

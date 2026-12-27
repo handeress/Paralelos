@@ -55,7 +55,7 @@ label.c{display:block;font-size:14px;color:var(--gris);margin:12px 0 4px}
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><div id="ver" hidden></div><div id="velo" hidden></div><div id="aviso" role="status" hidden></div><div id="suelta" hidden>Suelta los archivos aquí</div>
 <script>
-const VERSION='1.1',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
+const VERSION='1.2',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
 const GRUPOS=['Herramientas de trabajo','Proyectos nuevos','Cosas personales'],TIPOS={plano:'Planos',imagen:'Imágenes','3d':'3D',doc:'Documentos',nota:'Notas y enlaces'};
 const I={at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',mas:'<path d="M12 5v14M5 12h14"/>',sub:'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',not:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',pun:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',com:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',car:'<path d="M3 6h6l2 2h10v11H3z"/>',edi:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
@@ -168,7 +168,7 @@ const VI={
 ini(){return['Paralelos',botones()+`<input type="search" id="q" style="margin-top:12px" placeholder="Buscar proyecto o archivo" aria-label="Buscar" autocomplete="off" value="${E(S.q)}"><div id="res">${cuerpo()}</div><div class="bts" style="margin-top:20px"><button class="b" data-nuevo data-uso="Nuevo proyecto">${ic('mas')}Nuevo proyecto</button></div>`]},
 pro(id){const p=D.proyectos[id],l=archivos(id);if(!p&&id)return['Proyecto','<p class="nota">Este proyecto ya no existe. Lo que tenía quedó en Por ubicar.</p>'];
  return[p?p.nombre:'Por ubicar',(p&&p.que?`<p class="nota" style="margin:0 0 12px">${E(p.que)}</p>`:'')+botones()+(l.length?Object.keys(TIPOS).map(t=>{const a=l.filter(x=>(TIPOS[x.tipo]?x.tipo:'doc')==t);if(!a.length)return'';
-  return`<h2>${TIPOS[t]} <span>${a.length}</span></h2>`+(t=='imagen'?`<div class="g">${a.map(x=>`<div><button class="im" data-ver="${E(x.id)}" data-uso="Abrir archivo" aria-label="${E(x.nombre)}">${x.mini?icoDe(x):`<span>${E(x.nombre)}</span>`}</button><button class="mn" data-op="${E(x.id)}" aria-label="Opciones del archivo"><i>${ic('pun')}</i></button>${marca(x)?`<span class="ps">${marca(x)}</span>`:''}</div>`).join('')}</div>`:a.map(x=>fila(x)).join(''))}).join(''):'<p class="nota" style="margin-top:20px">Todavía no hay nada aquí. En el PC también puedes arrastrar los archivos o pegar una imagen con Ctrl+V.</p>')+`<div class="bts" style="margin-top:24px"><button class="b" data-ia="${E(id)}" data-uso="Texto para otra IA">Copiar texto para ChatGPT u otra IA</button></div>`]},
+  return`<h2>${TIPOS[t]} <span>${a.length}</span></h2>`+(t=='imagen'?`<div class="g">${a.map(x=>`<div><button class="im" data-ver="${E(x.id)}" data-uso="Abrir archivo" aria-label="${E(x.nombre)}">${x.mini?icoDe(x):`<span>${E(x.nombre)}</span>`}</button><button class="mn" data-op="${E(x.id)}" aria-label="Opciones del archivo"><i>${ic('pun')}</i></button>${marca(x)?`<span class="ps">${marca(x)}</span>`:''}</div>`).join('')}</div>`:a.map(x=>fila(x)).join(''))}).join(''):'<p class="nota" style="margin-top:20px">Todavía no hay nada aquí. En el PC también puedes arrastrar los archivos o pegar una imagen con Ctrl+V.</p>')]},
 aju(){const u=+ls('paralelos_ok')||0,n=Object.values(D.archivos).filter(porSubir).length;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span id="estTx">${E(estado())}</span></li><li><span>Archivos por subir</span><span>${n}</span></li><li><span>Última conexión</span><span>${u?new Date(u).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Nunca'}</span></li><li><span>Espacio usado</span><span>${peso(Object.values(D.archivos).reduce((s,x)=>s+(x.tam||0),0))}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
  <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="bts"><input type="password" id="llave" style="flex:3;min-width:0;width:auto" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
  <h2>Compartir desde WhatsApp u otra app</h2><p class="nota">Con la app instalada en el celular: Compartir, luego Paralelos, y escoges el proyecto. Si Paralelos no sale en la lista, instálala desde Chrome.</p>
@@ -203,17 +203,6 @@ const puede=()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.ca
 async function compartir(x){try{const b=await conTipo(x),n=x.nombre+(x.ext?'.'+x.ext:''),f=new File([b],n,{type:b.type});if(puede()&&navigator.canShare({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){aviso(sinArchivo(e))}}
 const sinArchivo=e=>e instanceof TypeError?'Sin señal. Este archivo no se ha abierto antes en este aparato.':e.message;
 
-/* Lo que se le pega a otra IA: deja el archivo en el buzón del repositorio privado y GitHub lo registra solo. */
-const textoIA=p=>`Sube a GitHub los archivos de este chat que te pida, en el repositorio PRIVADO handeress/Bitacora-datos, rama main, carpeta:
-paralelos/entrada/${p?p.id:'por-ubicar'}/
-${p?`(proyecto "${p.nombre}" de mi app Paralelos)`:'(quedan sin proyecto en mi app Paralelos)'}
-- Un archivo por cada uno, con un nombre claro: "Proyecto tema V1.pdf". No cambies el contenido.
-- Si solo puedes escribir texto, súbelo en base64 y agrega .b64 al nombre: "Proyecto tema V1.pdf.b64".
-- No toques nada más: ni datos.json, ni otras carpetas, ni el repositorio público Paralelos.
-- GitHub lo registra solo en 1 o 2 minutos. Después lee paralelos/entrada/resultado.json y dime si quedó "listo" o qué error dio.
-- Si no tienes permiso para escribir en ese repositorio, dímelo y no lo subas a otro lado.`;
-async function copiar(t){try{await navigator.clipboard.writeText(t);aviso('Copiado. Pégalo en el chat de la otra IA')}catch(e){velo(`<h3>Copia este texto</h3><textarea id="ct" style="min-height:260px" aria-label="Texto para otra IA" readonly>${E(t)}</textarea><div class="bts"><button class="b pri" data-no>Cerrar</button></div>`);$('#ct').select()}}
-
 /* ---------- Ver ---------- */
 let vz=null,vu='';function cierraVer(){$('#ver').hidden=true;$('#ver').innerHTML='';vz=null;if(vu)URL.revokeObjectURL(vu);vu='';if(pend)suave()}
 function lupa(z,o,w,h){z.classList.add('z');z.replaceChildren(o);const W=z.clientWidth,A=z.clientHeight,k0=Math.min(W/w,A/h);let k=k0,x=(W-w*k)/2,y=(A-h*k)/2;const P=new Map,q=()=>o.style.transform=`translate(${x}px,${y}px) scale(${k})`,zoom=(f,cx,cy)=>{const n=Math.max(k0,Math.min(k0*14,k*f));x=cx-(cx-x)*n/k;y=cy-(cy-y)*n/k;k=n;q()},en=e=>{const r=z.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};q();
@@ -239,7 +228,7 @@ async function ver(id){const x=D.archivos[id];if(!x)return;const v=$('#ver'),L=c
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b){if(ev.target.id=='velo')cierra();return}const d=b.dataset;
  if(d.ir)ir(d.ir);else if('at'in d)history.back();else if('no'in d)cierra();else if('cv'in d)cierraVer();
  else if(d.ver)ver(d.ver);else if(d.op)opciones(D.archivos[d.op]);else if(d.com)compartir(D.archivos[d.com]);
- else if('nuevo'in d)edProyecto();else if(d.edi)edProyecto(D.proyectos[d.edi]);else if('nota'in d)edNota();else if('ia'in d)copiar(textoIA(D.proyectos[d.ia]));
+ else if('nuevo'in d)edProyecto();else if(d.edi)edProyecto(D.proyectos[d.edi]);else if('nota'in d)edNota();
  else if('a'in d)entregar(d.a);
  else if('anuevo'in d){const n=$('#np').value.trim();if(!n)return $('#np').focus();const p=await poner('proyectos',{id:nid('p'),nombre:n,grupo:GRUPOS[1],que:''});entregar(p.id)}
  else if('pok'in d){const n=$('#pn').value.trim();if(!n)return $('#pn').focus();const p={...(D.proyectos[d.pok]||{id:nid('p')}),nombre:n,grupo:$('#pg').value,que:$('#pq').value.trim()};await poner('proyectos',p);cierra();d.pok?pintar():ir('pro:'+p.id)}
