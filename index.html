@@ -55,7 +55,7 @@ label.c{display:block;font-size:14px;color:var(--gris);margin:12px 0 4px}
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><div id="ver" hidden></div><div id="velo" hidden></div><div id="aviso" role="status" hidden></div><div id="suelta" hidden>Suelta los archivos aquí</div>
 <script>
-const VERSION='1.2',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
+const VERSION='1.3',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
 const GRUPOS=['Herramientas de trabajo','Proyectos nuevos','Cosas personales'],TIPOS={plano:'Planos',imagen:'Imágenes','3d':'3D',doc:'Documentos',nota:'Notas y enlaces'};
 const I={at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',mas:'<path d="M12 5v14M5 12h14"/>',sub:'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',not:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',pun:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',com:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',car:'<path d="M3 6h6l2 2h10v11H3z"/>',edi:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
@@ -89,7 +89,7 @@ async function borrar(c,x){delete mios[c][x.id];mios.borrados[c+':'+x.id]=Math.m
 let tok='',tSub=0,corre=null,otra=false;const et={},SH={};Solicitudes.llave=()=>tok;
 const llaveBit=()=>new Promise(res=>{try{const r=indexedDB.open('bitacora');r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res('')};r.onerror=()=>res('');r.onsuccess=()=>{const d=r.result;try{if(!d.objectStoreNames.contains('meta')){d.close();return res('')}const g=d.transaction('meta').objectStore('meta').get('token');g.onsuccess=()=>{d.close();res(g.result&&g.result.v||'')};g.onerror=()=>{d.close();res('')}}catch(e){d.close();res('')}}}catch(e){res('')}});
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
-async function gh(r,o={}){const x=await fetch(API+r,{method:o.method||'GET',cache:'no-store',body:o.body&&JSON.stringify(o.body),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
+async function gh(r,o={}){const x=await fetch((o.en===undefined?API:'https://api.github.com'+o.en)+r,{method:o.method||'GET',cache:'no-store',body:o.body&&JSON.stringify(o.body),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
  if(x.ok||(o.deja||[]).includes(x.status))return x;const e=new Error(x.status==401?'la llave no sirve o venció':x.status==403||x.status==404?'la llave no tiene permiso sobre los datos':'GitHub respondió '+x.status);e.status=x.status;e.llave=x.status==401;throw e}
 const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=()=>j(f.error);f.readAsDataURL(b)});
 async function lista(ruta){const x=await gh('/contents/'+enc(ruta),{raw:1,etag:et[ruta],deja:[304,404]});if(x.status==304)return null;if(x.status==404)return nada();const d=bien(await x.json());et[ruta]=x.headers.get('ETag')||'';return d}
@@ -116,9 +116,50 @@ async function subirTanda(){
 async function sync1(){if(demo)return;tok=await lee('llave')||await llaveBit();if(!tok){S.est='err';S.msj='falta la llave';S.llave=true;return ponEst()}if(!navigator.onLine){S.est='sin';S.msj='Sin señal';return ponEst()}
  const antes=JSON.stringify(D);
  try{const[c,a]=await Promise.all([lista(CLA),lista(APP)]);if(c){claude=c;await pon('claude',c)}if(a){remoto=a;mios=unir(mios,a)}if(c||a)await guardar();
-  let hizo=false;while(await subirTanda())hizo=true;S.est='ok';S.msj='';S.desde=0;S.llave=false;ls('paralelos_ok',Date.now());if(hizo)suave()}
+  let hizo=false;while(await subirTanda())hizo=true;if(await buzon()){hizo=true;while(await subirTanda());await vaciar()}S.est='ok';S.msj='';S.desde=0;S.llave=false;ls('paralelos_ok',Date.now());if(hizo)suave()}
  catch(e){if(!navigator.onLine||e instanceof TypeError){S.est='sin';S.msj='Sin señal'}else{S.est='err';S.msj=e.message;S.llave=e.llave}S.desde=S.desde||Date.now()}
  ponEst();if(JSON.stringify(D)!=antes)suave()}
+/* ---------- Buzón de otra IA: repositorio privado aparte. La IA solo tiene permiso ahí; la app recoge con la llave de Andrés ---------- */
+const BUZ='handeress/Paralelos-buzon',EB={en:'/repos/'+BUZ},B={esta:false,t:0,et:'',rama:'main',lim:[],mal:[],con:0,error:''};
+const hex=async u=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',u))].map(x=>x.toString(16).padStart(2,'0')).join(''),u8=s=>new TextEncoder().encode(s),shaGit=async s=>{const b=u8(s);return hex(await new Blob([`blob ${b.length}\0`,b]).arrayBuffer())};
+const leeme=()=>`# Buzón de la app Paralelos
+
+Para ChatGPT u otra IA. Deja aquí cada archivo, en la rama ${B.rama}, dentro de la carpeta de su proyecto:
+
+\`<proyecto>/<Proyecto tema V1>.pdf\`
+
+- Proyectos: ${Object.values(D.proyectos).map(p=>p.nombre).sort((a,b)=>a.localeCompare(b,'es')).join('; ')}.
+- Si Andrés no dijo el proyecto, o no está en la lista, usa la carpeta \`por-ubicar\`.
+- El nombre del archivo es el que se ve en la app. No cambies el contenido.
+- Si solo puedes escribir texto, guárdalo en base64 y agrega .b64 al nombre: \`Plano V1.pdf.b64\`.
+- Máximo 40 MB por archivo.
+- No edites este archivo ni cambies la configuración del repositorio.
+- Al subirlo ya terminaste: la app lo recoge cuando Andrés la abre y lo borra de aquí. Dile el nombre de cada archivo y la carpeta. Si no pudiste subirlo, díselo.
+- Lo que esté en \`_con-error/\` llegó dañado: hay que volver a subirlo.
+`;
+const MAGIA={pdf:'%PDF',png:'\x89PNG',jpg:'\xff\xd8',jpeg:'\xff\xd8',docx:'PK',xlsx:'PK',pptx:'PK',zip:'PK',dwg:'AC'};
+/* Si llegó en base64 lo convierte; si el contenido no es lo que dice el nombre, no entra. */
+async function sano(b,nom){const en=/\.b64$/i.test(nom);if(en)nom=nom.slice(0,-4);const m=MAGIA[(nom.split('.').pop()||'').toLowerCase()],ok=async x=>!m||[...new Uint8Array(await x.slice(0,1024).arrayBuffer())].map(c=>String.fromCharCode(c)).join('').includes(m);
+ if(en||!await ok(b)){try{const s=atob((await b.text()).trim().replace(/^data:[^,]*,/,'').replace(/\s/g,''));b=new Blob([Uint8Array.from(s,c=>c.charCodeAt(0))])}catch(e){return null}if(!await ok(b))return null}return b.size&&b.size<=MAX?new File([b],nom,{type:MIME[(nom.split('.').pop()||'').toLowerCase()]||''}):null}
+function proyDe(s){const q=norm(s).replace(/[_-]+/g,' ').trim(),l=Object.values(D.proyectos),n=p=>norm(p.nombre).replace(/[_-]+/g,' ');if(D.proyectos[s])return s;const a=l.filter(p=>n(p)==q),b=a.length?a:q.length>2?l.filter(p=>n(p).includes(q)):[];return b.length==1?b[0].id:''}
+async function buzon(){try{
+ if(!B.esta){if(Date.now()-B.t<6e5)return false;B.t=Date.now();const y=(await(await gh('/user/repos?visibility=private&sort=created&per_page=100',{en:''})).json()).find(x=>x.full_name.toLowerCase()==BUZ.toLowerCase());B.error='';if(!y)return false;B.esta=true;B.rama=y.default_branch||'main'}
+ const x=await gh('/git/trees/'+enc(B.rama)+'?recursive=1',{...EB,etag:B.et,deja:[304,404,409]});if(x.status==304)return false;if(x.status==404){B.esta=false;return false}
+ const L=x.status==409?[]:(await x.json()).tree.filter(f=>f.type=='blob'),et=x.headers.get('ETag')||'',ya=L.find(f=>f.path=='LEEME.md'),tx=leeme();B.con=L.filter(f=>f.path.startsWith('_con-error/')).length;
+ if(!ya||ya.sha!=await shaGit(tx))await gh('/contents/LEEME.md',{...EB,method:'PUT',deja:[409,422],body:{message:'Instrucciones del buzón',content:await b64(new Blob([tx])),...(x.status==409?{}:{branch:B.rama}),...(ya?{sha:ya.sha}:{})}});
+ const F=L.filter(f=>!/^(LEEME|README)\.md$/i.test(f.path)&&!/(^|\/)\./.test(f.path)&&!f.path.startsWith('_con-error/'));B.lim=[];B.mal=[];let n=0,donde='';
+ for(const f of F){const id='b'+(await hex(u8(f.path+f.sha))).slice(0,14);if(!D.archivos[id]){const s=f.path.split('/'),a=f.size>MAX*1.4?null:await sano(await(await gh('/git/blobs/'+f.sha,{...EB,raw:1})).blob(),s[s.length-1]);if(!a){B.mal.push(f);continue}
+   const p=s.length>1?proyDe(s[0]):'',v=Object.values(D.archivos).filter(y=>y.por=='ia'&&y.p==p&&y.nombre+'.'+y.ext==a.name);await meter(a,p,n++,{id,por:'ia'});for(const y of v)await borrar('archivos',y);donde=p?D.proyectos[p].nombre:'Por ubicar'}
+  B.lim.push({...f,id})}
+ if(!F.length)B.et=et;if(n)aviso(n==1?'Llegó 1 archivo de otra IA a '+donde:'Llegaron '+n+' archivos de otra IA');else if(B.mal.length)aviso('Un archivo de otra IA llegó dañado: '+B.mal[0].path.split('/').pop());B.error='';return F.length>0}
+ catch(e){B.error=e instanceof TypeError?'':e.message;return false}}
+/* Solo saca del buzón lo que ya quedó guardado en GitHub. */
+async function vaciar(){const q=B.lim.filter(f=>D.archivos[f.id]&&!porSubir(D.archivos[f.id])),m=B.mal;B.lim=[];B.mal=[];if(!q.length&&!m.length)return;
+ try{for(let i=0;i<5;i++){const base=(await(await gh('/git/ref/heads/'+enc(B.rama),EB)).json()).object.sha,arbol=(await(await gh('/git/commits/'+base,EB)).json()).tree.sha,no=f=>({path:f.path,mode:'100644',type:'blob',sha:null});
+  const t=await gh('/git/trees',{...EB,method:'POST',deja:[422],body:{base_tree:arbol,tree:[...q.map(no),...m.flatMap(f=>[no(f),{path:'_con-error/'+f.path.replace(/\//g,'__'),mode:'100644',type:'blob',sha:f.sha}])]}});if(t.status==422)return;
+  const c=await gh('/git/commits',{...EB,method:'POST',body:{message:'Recogido por la app Paralelos',tree:(await t.json()).sha,parents:[base]}}),u=await gh('/git/refs/heads/'+enc(B.rama),{...EB,method:'PATCH',body:{sha:(await c.json()).sha,force:false},deja:[409,422]});if(u.ok){B.con+=m.length;return}await espera(700*(i+1))}}
+ catch(e){B.error=e instanceof TypeError?'':e.message}}
+const estadoB=()=>demo?'Prueba':B.error?'No responde: '+B.error:!B.esta?'Sin conectar':B.con?`Conectado, ${B.con} con error`:'Conectado';
 function sincronizar(){if(corre){otra=true;return corre}clearTimeout(tSub);tSub=0;corre=sync1().finally(()=>{corre=null;if(otra){otra=false;sincronizar()}});return corre}
 function programar(){ponEst();if(!demo&&!tSub)tSub=setTimeout(()=>{tSub=0;sincronizar()},20000)}
 function ponEst(){const p=$('.punto'),pe=PB.size||falta(remoto,mios);if(p)p.className='punto '+(S.est=='err'?'err':!demo&&(pe||S.est=='sin')?'pend':'');
@@ -141,16 +182,16 @@ let pj=null;const pdfjs=()=>pj=pj||new Promise((r,j)=>{const s=document.createEl
 const pdf=async b=>(await pdfjs()).getDocument({data:await b.arrayBuffer(),isEvalSupported:false}).promise;
 async function hoja(d,n,l){const p=await d.getPage(n),v=p.getViewport({scale:1}),vp=p.getViewport({scale:l/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;return c}
 /* Entra cualquier archivo. Fotos grandes se bajan a 2600 px; lo demás queda tal cual. Se guarda aquí primero y sube después. */
-async function agregar(fs,p){let n=0;const no=[];for(const f of fs){if(fs.length>1)aviso(`Guardando ${n+no.length+1} de ${fs.length}`);
-  try{const nom=f.name||'archivo';let ext=((nom.match(/\.([a-z0-9]{1,6})$/i)||[])[1]||(Object.entries(MIME).find(m=>m[1]==f.type)||[])[0]||'').toLowerCase();let b=f,mi=null;
+async function meter(f,p,n,o={}){const nom=f.name||'archivo';let ext=((nom.match(/\.([a-z0-9]{1,6})$/i)||[])[1]||(Object.entries(MIME).find(m=>m[1]==f.type)||[])[0]||'').toLowerCase();let b=f,mi=null;
    if(/^image\//.test(f.type)||esImg(ext)||/^hei[cf]$/.test(ext)){let bm=null;try{bm=ext=='svg'?null:await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
     if(bm){if(!esImg(ext)||(ext!='gif'&&(f.size>1.5*1048576&&Math.max(bm.width,bm.height)>1600||Math.max(bm.width,bm.height)>4500))){b=await aBlob(lienzo(bm,2600),.84);ext='jpg'}mi=await aBlob(lienzo(bm,480),.65);bm.close&&bm.close()}}
    if(b.size>MAX)throw new Error('pesa '+peso(b.size)+' y el máximo es 40 MB; súbelo a Drive y agrega el enlace');
    if(!b.size)throw new Error('está vacío');
    if(ext=='pdf')try{const d=await pdf(b);mi=await aBlob(await hoja(d,1,480),.65);d.destroy()}catch(e){}
-   const id=nid('a'),sl=norm(nom.replace(/\.[^.]+$/,'')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'archivo',dir='paralelos/app/archivos/'+id+'/',x={id,p,tipo:tipoDe(nom,ext),nombre:nom.replace(/\.[^.]+$/,''),ext,tam:b.size,ruta:dir+sl+(ext?'.'+ext:''),fecha:Date.now()+n};
+   const id=o.id||nid('a'),sl=norm(nom.replace(/\.[^.]+$/,'')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'archivo',dir='paralelos/app/archivos/'+id+'/',x={id,p,tipo:tipoDe(nom,ext),nombre:nom.replace(/\.[^.]+$/,''),ext,tam:b.size,ruta:dir+sl+(ext?'.'+ext:''),fecha:Date.now()+n,...(o.por?{por:o.por}:{})};
    await pon('blob:'+x.ruta,new Blob([await b.arrayBuffer()],{type:b.type}));PB.set(x.ruta,b.size);if(mi){x.mini=dir+'mini.jpg';await pon('blob:'+x.mini,mi);PB.set(x.mini,mi.size)}
-   if(demo)PB.clear();x.mod=Date.now();mios.archivos[id]=x;await guardar();n++}catch(e){no.push(`${f.name}: ${e.name=='QuotaExceededError'?'no hay espacio en el aparato':e.message}`)}}
+   if(demo)PB.clear();x.mod=Date.now();mios.archivos[id]=x;await guardar();return x}
+async function agregar(fs,p){let n=0;const no=[];for(const f of fs){if(fs.length>1)aviso(`Guardando ${n+no.length+1} de ${fs.length}`);try{await meter(f,p,n);n++}catch(e){no.push(`${f.name}: ${e.name=='QuotaExceededError'?'no hay espacio en el aparato':e.message}`)}}
  ls('paralelos_ultimo',p);sincronizar();suave();if(no.length)velo(`<h3>${n?`Entraron ${n}, no entraron ${no.length}`:'No se pudo guardar'}</h3>${no.map(t=>`<p>${E(t)}</p>`).join('')}<div class="bts"><button class="b pri" data-no>Entendido</button></div>`);else aviso((n==1?'Guardado':n+' guardados')+(p&&D.proyectos[p]?' en '+D.proyectos[p].nombre:' en Por ubicar'));return!no.length}
 const enlace=t=>(String(t).match(/https?:\/\/[^\s<>"]+/)||[])[0]||'';
 async function ponNota(p,nombre,texto,url){url=enlace(url)||enlace(texto);texto=String(texto||'').trim();if(texto==url)texto='';nombre=String(nombre||'').trim()||texto.split('\n')[0].slice(0,60)||(url?new URL(url).hostname.replace(/^www\./,''):'');if(!nombre)return false;await poner('archivos',{id:nid('n'),p,tipo:'nota',nombre,texto,url,fecha:Date.now()},1);ls('paralelos_ultimo',p);aviso('Guardado');suave();return true}
@@ -169,7 +210,7 @@ ini(){return['Paralelos',botones()+`<input type="search" id="q" style="margin-to
 pro(id){const p=D.proyectos[id],l=archivos(id);if(!p&&id)return['Proyecto','<p class="nota">Este proyecto ya no existe. Lo que tenía quedó en Por ubicar.</p>'];
  return[p?p.nombre:'Por ubicar',(p&&p.que?`<p class="nota" style="margin:0 0 12px">${E(p.que)}</p>`:'')+botones()+(l.length?Object.keys(TIPOS).map(t=>{const a=l.filter(x=>(TIPOS[x.tipo]?x.tipo:'doc')==t);if(!a.length)return'';
   return`<h2>${TIPOS[t]} <span>${a.length}</span></h2>`+(t=='imagen'?`<div class="g">${a.map(x=>`<div><button class="im" data-ver="${E(x.id)}" data-uso="Abrir archivo" aria-label="${E(x.nombre)}">${x.mini?icoDe(x):`<span>${E(x.nombre)}</span>`}</button><button class="mn" data-op="${E(x.id)}" aria-label="Opciones del archivo"><i>${ic('pun')}</i></button>${marca(x)?`<span class="ps">${marca(x)}</span>`:''}</div>`).join('')}</div>`:a.map(x=>fila(x)).join(''))}).join(''):'<p class="nota" style="margin-top:20px">Todavía no hay nada aquí. En el PC también puedes arrastrar los archivos o pegar una imagen con Ctrl+V.</p>')]},
-aju(){const u=+ls('paralelos_ok')||0,n=Object.values(D.archivos).filter(porSubir).length;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span id="estTx">${E(estado())}</span></li><li><span>Archivos por subir</span><span>${n}</span></li><li><span>Última conexión</span><span>${u?new Date(u).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Nunca'}</span></li><li><span>Espacio usado</span><span>${peso(Object.values(D.archivos).reduce((s,x)=>s+(x.tam||0),0))}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
+aju(){const u=+ls('paralelos_ok')||0,n=Object.values(D.archivos).filter(porSubir).length;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span id="estTx">${E(estado())}</span></li><li><span>Archivos por subir</span><span>${n}</span></li><li><span>Buzón de otra IA</span><span>${E(estadoB())}</span></li><li><span>Última conexión</span><span>${u?new Date(u).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Nunca'}</span></li><li><span>Espacio usado</span><span>${peso(Object.values(D.archivos).reduce((s,x)=>s+(x.tam||0),0))}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
  <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="bts"><input type="password" id="llave" style="flex:3;min-width:0;width:auto" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
  <h2>Compartir desde WhatsApp u otra app</h2><p class="nota">Con la app instalada en el celular: Compartir, luego Paralelos, y escoges el proyecto. Si Paralelos no sale en la lista, instálala desde Chrome.</p>
  <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Oscuro</button></div><p class="nota" style="margin-top:24px">Paralelos ${VERSION}</p>`]}};
@@ -237,7 +278,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.oed)edNota(D.archivos[d.oed]);
  else if(d.ook){const x=D.archivos[d.ook];await poner('archivos',{...x,nombre:$('#on').value.trim()||x.nombre,p:$('#op').value,tipo:$('#ot')?.value||x.tipo});cierra();if(!$('#ver').hidden)$('#vt').textContent=D.archivos[x.id].nombre;suave()}
  else if(d.odel){const x=D.archivos[d.odel],u=await borrar('archivos',x);cierra();cierraVer();suave();aviso('Borrado '+x.nombre,u)}
- else if('sync'in d){b.textContent='Sincronizando…';for(const k in malos)delete malos[k];await sincronizar();pintar()}
+ else if('sync'in d){b.textContent='Sincronizando…';for(const k in malos)delete malos[k];B.t=0;B.et='';await sincronizar();pintar()}
  else if('llave'in d){const v=$('#llave').value.trim();if(!v)return $('#llave').focus();await pon('llave',v);document.activeElement.blur();S.est='ok';await sincronizar();pintar();aviso(S.est=='ok'?'Llave guardada':estado())}
  else if('luna'in d)tono(document.documentElement.dataset.tema=='taupe'?'':'taupe');else if('tono'in d)tono(d.tono);
  else if('inst'in d&&window.instEv)window.instEv.prompt()});
