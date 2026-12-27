@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f4f1ea">
+<title>Paralelos</title>
+<script src="uso.js" data-app="paralelos"></script>
+<script src="solicitudes.js" data-app="paralelos"></script>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png">
+<style>
+:root{--papel:#f4f1ea;--hoja:#fffdf8;--tinta:#1d1b18;--gris:#6b655b;--linea:#ddd6c8;--acento:#c2410c;--ok:#15803d;--no:#b91c1c;--noF:#f9dedb;--sobre:#fff}
+html[data-tema=taupe]{--papel:#5a534a;--hoja:#665f55;--tinta:#f1ebe1;--gris:#cfc5b7;--linea:#7a7266;--acento:#f4a26b;--ok:#8fd3a3;--no:#f19a8f;--noF:#744b45;--sobre:#3a342d}
+html[data-tema=taupe] #aviso{background:#2f2a25;color:var(--tinta)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+button,textarea,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:2px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}
+header h1{flex:1;min-width:0;margin:0;font-size:20px;line-height:1.15;padding:0 6px}
+.ic{width:44px;height:44px;display:grid;place-items:center;flex:none;position:relative}
+.punto{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--papel);box-sizing:content-box}.punto.pend{background:#e0a100}.punto.err{background:var(--no)}
+main{max-width:860px;margin:0 auto;padding:12px 14px 100px}
+h2{font-size:17px;margin:24px 0 6px}h2 span{font-weight:400;color:var(--gris)}
+.nota{color:var(--gris);font-size:14px;margin:4px 0 8px}
+.bts{display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--gris);font-weight:600;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer}.b.pri{background:var(--acento);border-color:var(--acento);color:var(--sobre)}
+.b:focus-within{outline:2px solid var(--acento);outline-offset:2px}
+input[type=text],input[type=password],input[type=search],input[type=url],textarea,select{width:100%;background:var(--hoja);border:1px solid var(--gris);border-radius:6px;padding:0 12px;min-height:48px}textarea{padding:12px;min-height:96px;display:block}
+input::placeholder,textarea::placeholder{color:var(--gris);opacity:1}
+label.c{display:block;font-size:14px;color:var(--gris);margin:12px 0 4px}
+.fr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:68px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.fr .n{font-weight:600;overflow-wrap:anywhere}.fr small{display:block;color:var(--gris);font-size:14px;font-weight:400}.fr>svg{width:18px;height:18px;color:var(--gris)}
+.cu{width:52px;height:52px;border-radius:6px;background:var(--hoja);border:1px solid var(--linea);display:grid;place-items:center;overflow:hidden;color:var(--gris);font-size:12px;font-weight:700}
+.cu img,.g img{width:100%;height:100%;object-fit:cover;display:block}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid var(--linea);align-items:center}.fi .fr{border:0;grid-template-columns:52px minmax(0,1fr)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.g>div{position:relative}
+.g .im{display:block;width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--hoja);border:1px solid var(--linea)}.g .im span{display:grid;place-items:center;height:100%;padding:6px;font-size:13px;color:var(--gris);text-align:center;overflow-wrap:anywhere}
+.g .mn{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center}.g .mn i{width:30px;height:30px;border-radius:50%;background:rgba(29,27,24,.72);color:#fff;display:grid;place-items:center}.g .mn svg{width:18px;height:18px}
+.g .ps{position:absolute;left:4px;bottom:4px;background:rgba(29,27,24,.8);color:#fff;font-size:12px;border-radius:4px;padding:2px 6px;pointer-events:none}
+.m{color:var(--acento)!important}
+#aviso{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--tinta);color:var(--papel);border-radius:6px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;z-index:12;min-height:52px}#aviso span{flex:1}#aviso button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline}
+#velo{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+#velo>div{background:var(--papel);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:12px 12px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}#velo h3{margin:0 0 6px;font-size:19px;overflow-wrap:anywhere}#velo .bts{margin-top:14px}
+.op{display:block;width:100%;min-height:50px;border-bottom:1px solid var(--linea);font-weight:600;padding:8px 0}
+.fijo{background:var(--noF);color:var(--tinta);padding:10px 14px;font-size:14px;display:block;width:100%}
+.inst{display:flex;align-items:center;gap:10px;background:var(--hoja);border-bottom:1px solid var(--linea);padding:8px 14px}.inst span{flex:1}
+.lin{list-style:none;margin:0;padding:0}.lin li{display:flex;gap:10px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--linea)}.lin span:last-child{text-align:right;color:var(--gris)}
+#ver{position:fixed;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column}
+#ver .bar{display:flex;align-items:center;gap:2px;background:var(--papel);color:var(--tinta);padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}#ver .bar span{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#ver .lz{flex:1;min-height:0;overflow:hidden;position:relative}#ver .z{touch-action:none}#ver .z>*{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#ver .cg{padding:24px;color:#333}#ver iframe,#ver video{width:100%;height:100%;border:0;display:block;background:#fff}#ver video{background:#000}#ver audio{width:calc(100% - 32px);margin:32px 16px}#ver pre{margin:0;padding:16px;height:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#1d1b18;font:15px/1.45 system-ui,sans-serif}
+#suelta{position:fixed;inset:10px;z-index:20;border:3px dashed var(--acento);border-radius:12px;background:var(--papel);opacity:.94;display:grid;place-items:center;font-size:22px;font-weight:700;pointer-events:none}
+</style>
+</head><body>
+<div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><div id="ver" hidden></div><div id="velo" hidden></div><div id="aviso" role="status" hidden></div><div id="suelta" hidden>Suelta los archivos aquí</div>
+<script>
+const VERSION='1.0',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
+const GRUPOS=['Herramientas de trabajo','Proyectos nuevos','Cosas personales'],TIPOS={plano:'Planos',imagen:'Imágenes','3d':'3D',doc:'Documentos',nota:'Notas y enlaces'};
+const I={at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',mas:'<path d="M12 5v14M5 12h14"/>',sub:'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',not:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',pun:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',com:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',car:'<path d="M3 6h6l2 2h10v11H3z"/>',edi:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const $=q=>document.querySelector(q),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6),peso=b=>b>1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB',dia=t=>new Date(t).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}),espera=ms=>new Promise(r=>setTimeout(r,ms));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const S={vista:'inicio',est:'ok',msj:'',desde:0,q:''};
+
+/* ---------- Aparato: IndexedDB (datos y archivos por subir) y caché (archivos ya vistos) ---------- */
+let DB=null;const mem={};
+const abrir=()=>new Promise(r=>{if(demo)return r();try{const q=indexedDB.open('paralelos',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{DB=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const tx=(m,f)=>new Promise((r,j)=>{const t=DB.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>j(t.error||new Error('sin espacio'))});
+const lee=async k=>DB?tx('readonly',s=>s.get(k)):mem[k],pon=async(k,v)=>DB?tx('readwrite',s=>v===undefined?s.delete(k):s.put(v,k)):(v===undefined?delete mem[k]:mem[k]=v);
+const vista=async()=>{try{return demo?null:await caches.open('paralelos-datos')}catch(e){return null}},kC=r=>'https://datos.local/'+encodeURI(r);
+
+/* ---------- Datos: lo de la app (mios) y lo de Claude se unen ítem por ítem; gana el cambio más nuevo ---------- */
+const nada=()=>({proyectos:{},archivos:{},borrados:{}}),COL=['proyectos','archivos'];
+const bien=d=>({proyectos:(d&&d.proyectos)||{},archivos:(d&&d.archivos)||{},borrados:(d&&d.borrados)||{}});
+function unir(a,b){const r=nada();for(const k of new Set([...Object.keys(a.borrados),...Object.keys(b.borrados)]))r.borrados[k]=Math.max(a.borrados[k]||0,b.borrados[k]||0);
+ for(const c of COL)for(const x of[...Object.values(a[c]),...Object.values(b[c])]){const y=r[c][x.id];if((r.borrados[c+':'+x.id]||0)>=x.mod)continue;if(!y||x.mod>y.mod)r[c][x.id]=x}return r}
+const falta=(rem,mio)=>COL.some(c=>Object.values(mio[c]).some(x=>(!rem[c][x.id]||x.mod>rem[c][x.id].mod)&&(rem.borrados[c+':'+x.id]||0)<x.mod))||Object.keys(mio.borrados).some(k=>mio.borrados[k]>(rem.borrados[k]||0));
+let mios=nada(),claude=nada(),remoto=nada(),D=nada(),quitar=[];const PB=new Map(),malos={};
+const rutas=x=>[x.ruta,x.mini].filter(Boolean),porSubir=x=>rutas(x).some(r=>PB.has(r));
+const armar=()=>{D=unir(claude,mios)},archivos=p=>Object.values(D.archivos).filter(x=>p===''?!D.proyectos[x.p]:x.p===p).sort((a,b)=>b.fecha-a.fecha);
+const guardar=async()=>{armar();try{await pon('mios',mios);await pon('quitar',quitar)}catch(e){aviso('El aparato no dejó guardar: revisa el espacio libre')}};
+async function poner(c,x,ya){x={...x,mod:Math.max(Date.now(),(D[c][x.id]?.mod||0)+1,(mios.borrados[c+':'+x.id]||0)+1)};mios[c][x.id]=x;await guardar();ya?sincronizar():programar();return x}
+async function borrar(c,x){delete mios[c][x.id];mios.borrados[c+':'+x.id]=Math.max(Date.now(),x.mod);const rs=c=='archivos'?rutas(x).filter(r=>r.startsWith('paralelos/app/')):[];rs.forEach(r=>quitar.push({r,t:Date.now()}));await guardar();programar();
+ return async()=>{quitar=quitar.filter(q=>!rs.includes(q.r));await poner(c,x);pintar()}}
+
+/* ---------- GitHub: un commit con los archivos y la lista; si otro aparato subió en medio, vuelve a unir ---------- */
+let tok='',tSub=0,corre=null,otra=false;const et={},SH={};Solicitudes.llave=()=>tok;
+const llaveBit=()=>new Promise(res=>{try{const r=indexedDB.open('bitacora');r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res('')};r.onerror=()=>res('');r.onsuccess=()=>{const d=r.result;try{if(!d.objectStoreNames.contains('meta')){d.close();return res('')}const g=d.transaction('meta').objectStore('meta').get('token');g.onsuccess=()=>{d.close();res(g.result&&g.result.v||'')};g.onerror=()=>{d.close();res('')}}catch(e){d.close();res('')}}}catch(e){res('')}});
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+async function gh(r,o={}){const x=await fetch(API+r,{method:o.method||'GET',cache:'no-store',body:o.body&&JSON.stringify(o.body),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
+ if(x.ok||(o.deja||[]).includes(x.status))return x;const e=new Error(x.status==401?'la llave no sirve o venció':x.status==403||x.status==404?'la llave no tiene permiso sobre los datos':'GitHub respondió '+x.status);e.status=x.status;e.llave=x.status==401;throw e}
+const b64=b=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=()=>j(f.error);f.readAsDataURL(b)});
+async function lista(ruta){const x=await gh('/contents/'+enc(ruta),{raw:1,etag:et[ruta],deja:[304,404]});if(x.status==304)return null;if(x.status==404)return nada();const d=bien(await x.json());et[ruta]=x.headers.get('ETag')||'';return d}
+async function subirTanda(){
+ const pen=Object.values(mios.archivos).filter(x=>porSubir(x)&&!malos[x.id]),van=[];let tot=0;for(const x of pen){const t=rutas(x).reduce((s,r)=>s+(PB.get(r)||0),0);if(van.length&&tot+t>25*1048576)break;van.push(x);tot+=t}
+ const arb=[],sub=[];
+ for(let i=0;i<van.length;i++){const x=van[i];S.msj=`Subiendo ${i+1} de ${pen.length}`;ponEst();
+  try{for(const r of rutas(x))if(PB.has(r)){if(!SH[r]){const b=await lee('blob:'+r);if(!b)throw Object.assign(new Error('perdido'),{status:422});SH[r]=(await(await gh('/git/blobs',{method:'POST',body:{content:await b64(b),encoding:'base64'}})).json()).sha}arb.push({path:r,mode:'100644',type:'blob',sha:SH[r]});sub.push(r)}}
+  catch(e){if(e.status==413||e.status==422){malos[x.id]=1;van.splice(i--,1);continue}throw e}}
+ const fuera=()=>{const m={...mios,archivos:{...mios.archivos}};for(const x of Object.values(m.archivos))if(rutas(x).some(r=>PB.has(r)&&!sub.includes(r)))delete m.archivos[x.id];return m};
+ for(const q of quitar)if(PB.has(q.r)&&Date.now()-q.t>12000){PB.delete(q.r);await pon('blob:'+q.r,undefined);q.no=1}
+ let qu=quitar.filter(q=>!q.no&&!PB.has(q.r)&&Date.now()-q.t>12000);quitar=quitar.filter(q=>!q.no);
+ if(!arb.length&&!qu.length&&!falta(remoto,fuera()))return false;
+ for(let i=0;;i++){const base=(await(await gh('/git/ref/heads/main')).json()).object.sha,arbol=(await(await gh('/git/commits/'+base)).json()).tree.sha;
+  const l=await gh('/contents/'+enc(APP)+'?ref='+base,{raw:1,deja:[404]}),rem=l.status==404?nada():bien(await l.json()),nue=unir(rem,fuera());
+  const t=await gh('/git/trees',{method:'POST',deja:qu.length?[422]:[],body:{base_tree:arbol,tree:[...arb,...qu.map(q=>({path:q.r,mode:'100644',type:'blob',sha:null})),{path:APP,mode:'100644',type:'blob',content:JSON.stringify({nota:'Lo escribe solo la app Paralelos. Claude lee; lo suyo va en paralelos/claude/.',...nue},null,1)+'\n'}]}});
+  if(t.status==422){quitar=quitar.filter(q=>!qu.includes(q));qu=[];continue}
+  const c=await gh('/git/commits',{method:'POST',body:{message:'Paralelos: '+(van.length?van.length+(van.length==1?' archivo':' archivos'):'cambios'),tree:(await t.json()).sha,parents:[base]}});
+  const u=await gh('/git/refs/heads/main',{method:'PATCH',body:{sha:(await c.json()).sha,force:false},deja:[409,422]});
+  if(!u.ok){if(i<5){await espera(800*(i+1)+Math.random()*1500);continue}throw new Error('GitHub está ocupado')}
+  remoto=nue;et[APP]='';mios=unir(mios,nue);quitar=quitar.filter(q=>!qu.includes(q));const v=await vista();
+  for(const r of sub){const b=await lee('blob:'+r);if(v&&b)await v.put(kC(r),new Response(b)).catch(()=>{});PB.delete(r);await pon('blob:'+r,undefined)}
+  await guardar();return true}}
+async function sync1(){if(demo)return;tok=await lee('llave')||await llaveBit();if(!tok){S.est='err';S.msj='falta la llave';S.llave=true;return ponEst()}if(!navigator.onLine){S.est='sin';S.msj='Sin señal';return ponEst()}
+ const antes=JSON.stringify(D);
+ try{const[c,a]=await Promise.all([lista(CLA),lista(APP)]);if(c){claude=c;await pon('claude',c)}if(a){remoto=a;mios=unir(mios,a)}if(c||a)await guardar();
+  let hizo=false;while(await subirTanda())hizo=true;S.est='ok';S.msj='';S.desde=0;S.llave=false;ls('paralelos_ok',Date.now());if(hizo)suave()}
+ catch(e){if(!navigator.onLine||e instanceof TypeError){S.est='sin';S.msj='Sin señal'}else{S.est='err';S.msj=e.message;S.llave=e.llave}S.desde=S.desde||Date.now()}
+ ponEst();if(JSON.stringify(D)!=antes)suave()}
+function sincronizar(){if(corre){otra=true;return corre}clearTimeout(tSub);tSub=0;corre=sync1().finally(()=>{corre=null;if(otra){otra=false;sincronizar()}});return corre}
+function programar(){ponEst();if(!demo&&!tSub)tSub=setTimeout(()=>{tSub=0;sincronizar()},20000)}
+function ponEst(){const p=$('.punto'),pe=PB.size||falta(remoto,mios);if(p)p.className='punto '+(S.est=='err'?'err':!demo&&(pe||S.est=='sin')?'pend':'');
+ $('#alSync').innerHTML=S.est=='err'&&(S.llave||Date.now()-S.desde>36e5)?`<button class="fijo" data-ir="aju" data-uso="Aviso sin sincronizar">No está subiendo: ${E(S.msj)}. Lo tuyo sigue guardado aquí. Toca para arreglarlo.</button>`:'';
+ const e=$('#estTx');if(e)e.textContent=estado()}
+const estado=()=>demo?'Prueba, no guarda':S.est=='err'?'No sube: '+S.msj:S.est=='sin'?'Sin señal':S.msj||(PB.size||falta(remoto,mios)?'Por subir':'Al día');
+
+/* ---------- Archivos ---------- */
+const MIME={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',avif:'image/avif',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',opus:'audio/ogg',wav:'audio/wav',txt:'text/plain',md:'text/plain',csv:'text/csv',html:'text/html',htm:'text/html',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',zip:'application/zip'};
+const esImg=e=>/^(jpe?g|png|webp|gif|svg|avif)$/.test(e);
+function tipoDe(n,e){if(/^(dwg|dxf|rvt|rfa|skp|layout)$/.test(e))return'plano';if(/^(html?|glb|gltf|stl|step|stp|obj|3mf|ifc)$/.test(e))return'3d';if((e=='pdf'||esImg(e))&&/\b(planos?|planta|corte|despiece|fachada|alzado|isometrico|detalle|armado|cableado|esquema)/.test(norm(n).replace(/[_-]/g,' ')))return'plano';return esImg(e)?'imagen':'doc'}
+async function archivo(r){if(demo)return demoImg(r);const p=await lee('blob:'+r);if(p)return p;const v=await vista(),g=v&&await v.match(kC(r));if(g)return g.blob();if(!tok)throw new Error('Falta la llave. Ponla en Ajustes.');const b=await(await gh('/contents/'+enc(r),{raw:1})).blob();if(v)v.put(kC(r),new Response(b)).catch(()=>{});return b}
+const conTipo=async x=>{const b=await archivo(x.ruta);return new Blob([b],{type:MIME[x.ext]||'application/octet-stream'})};
+const URLS={};async function minis(){for(const im of document.querySelectorAll('img[data-mini]:not([src])'))ojo?ojo.observe(im):ponMini(im)}
+async function ponMini(im){const r=im.dataset.mini;try{im.src=URLS[r]||(URLS[r]=URL.createObjectURL(new Blob([await archivo(r)],{type:/\.svg$/.test(r)?'image/svg+xml':'image/jpeg'})))}catch(e){im.replaceWith(Object.assign(document.createElement('span'),{textContent:im.dataset.t||''}))}}
+const ojo=window.IntersectionObserver?new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);ponMini(e.target)}}),{rootMargin:'300px'}):null;
+const aBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+function lienzo(b,l){const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,k=Math.min(1,l/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,w*k);c.height=Math.max(1,h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return c}
+let pj=null;const pdfjs=()=>pj=pj||new Promise((r,j)=>{const s=document.createElement('script');s.src='pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';r(pdfjsLib)};s.onerror=()=>{pj=null;j(new Error('No cargó el lector de PDF. Abre la app con señal.'))};document.head.append(s)});
+const pdf=async b=>(await pdfjs()).getDocument({data:await b.arrayBuffer(),isEvalSupported:false}).promise;
+async function hoja(d,n,l){const p=await d.getPage(n),v=p.getViewport({scale:1}),vp=p.getViewport({scale:l/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;return c}
+/* Entra cualquier archivo. Fotos grandes se bajan a 2600 px; lo demás queda tal cual. Se guarda aquí primero y sube después. */
+async function agregar(fs,p){let n=0;const no=[];for(const f of fs){if(fs.length>1)aviso(`Guardando ${n+no.length+1} de ${fs.length}`);
+  try{const nom=f.name||'archivo';let ext=((nom.match(/\.([a-z0-9]{1,6})$/i)||[])[1]||(Object.entries(MIME).find(m=>m[1]==f.type)||[])[0]||'').toLowerCase();let b=f,mi=null;
+   if(/^image\//.test(f.type)||esImg(ext)||/^hei[cf]$/.test(ext)){let bm=null;try{bm=ext=='svg'?null:await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+    if(bm){if(!esImg(ext)||(ext!='gif'&&(f.size>1.5*1048576&&Math.max(bm.width,bm.height)>1600||Math.max(bm.width,bm.height)>4500))){b=await aBlob(lienzo(bm,2600),.84);ext='jpg'}mi=await aBlob(lienzo(bm,480),.65);bm.close&&bm.close()}}
+   if(b.size>MAX)throw new Error('pesa '+peso(b.size)+' y el máximo es 40 MB; súbelo a Drive y agrega el enlace');
+   if(!b.size)throw new Error('está vacío');
+   if(ext=='pdf')try{const d=await pdf(b);mi=await aBlob(await hoja(d,1,480),.65);d.destroy()}catch(e){}
+   const id=nid('a'),sl=norm(nom.replace(/\.[^.]+$/,'')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'archivo',dir='paralelos/app/archivos/'+id+'/',x={id,p,tipo:tipoDe(nom,ext),nombre:nom.replace(/\.[^.]+$/,''),ext,tam:b.size,ruta:dir+sl+(ext?'.'+ext:''),fecha:Date.now()+n};
+   await pon('blob:'+x.ruta,new Blob([await b.arrayBuffer()],{type:b.type}));PB.set(x.ruta,b.size);if(mi){x.mini=dir+'mini.jpg';await pon('blob:'+x.mini,mi);PB.set(x.mini,mi.size)}
+   if(demo)PB.clear();x.mod=Date.now();mios.archivos[id]=x;await guardar();n++}catch(e){no.push(`${f.name}: ${e.name=='QuotaExceededError'?'no hay espacio en el aparato':e.message}`)}}
+ ls('paralelos_ultimo',p);sincronizar();suave();if(no.length)velo(`<h3>${n?`Entraron ${n}, no entraron ${no.length}`:'No se pudo guardar'}</h3>${no.map(t=>`<p>${E(t)}</p>`).join('')}<div class="bts"><button class="b pri" data-no>Entendido</button></div>`);else aviso((n==1?'Guardado':n+' guardados')+(p&&D.proyectos[p]?' en '+D.proyectos[p].nombre:' en Por ubicar'));return!no.length}
+const enlace=t=>(String(t).match(/https?:\/\/[^\s<>"]+/)||[])[0]||'';
+async function ponNota(p,nombre,texto,url){url=enlace(url)||enlace(texto);texto=String(texto||'').trim();if(texto==url)texto='';nombre=String(nombre||'').trim()||texto.split('\n')[0].slice(0,60)||(url?new URL(url).hostname.replace(/^www\./,''):'');if(!nombre)return false;await poner('archivos',{id:nid('n'),p,tipo:'nota',nombre,texto,url,fecha:Date.now()},1);ls('paralelos_ultimo',p);aviso('Guardado');suave();return true}
+
+/* ---------- Pantallas ---------- */
+const icoDe=x=>x.mini?`<img alt="" data-mini="${E(x.mini)}" data-t="${E((x.ext||'').toUpperCase())}">`:x.tipo=='nota'?ic(x.url?'com':'not'):E((x.ext||'?').toUpperCase().slice(0,4));
+const marca=x=>malos[x.id]?'No subió':!demo&&porSubir(x)?'Por subir':'';
+const fila=(x,pr)=>`<div class="fi"><button class="fr" data-ver="${E(x.id)}" data-uso="Abrir archivo"><span class="cu">${icoDe(x)}</span><span class="n">${E(x.nombre)}<small>${pr?E(D.proyectos[x.p]?.nombre||'Por ubicar')+' · ':''}${x.tipo=='nota'?(x.url?E(new URL(x.url).hostname):E(x.texto.slice(0,80)))||dia(x.fecha):`${E((x.ext||'').toUpperCase())} · ${peso(x.tam)} · ${dia(x.fecha)}`}</small>${marca(x)?`<small class="m">${marca(x)}</small>`:''}</span></button><button class="ic" data-op="${E(x.id)}" aria-label="Opciones del archivo">${ic('pun')}</button></div>`;
+const filaP=(p,l)=>`<button class="fr" data-ir="pro:${E(p.id)}" data-uso="Abrir proyecto"><span class="cu">${l.find(x=>x.mini)?icoDe(l.find(x=>x.mini)):ic('car')}</span><span class="n">${E(p.nombre)}<small>${l.length?(l.length==1?'1 archivo':l.length+' archivos')+' · '+dia(l[0].fecha):'Vacío'}</small></span>${ic('sg')}</button>`;
+const proyectos=()=>Object.values(D.proyectos).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')),botones=()=>`<div class="bts"><label class="b pri">${ic('sub')}Subir<input type="file" multiple data-in style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Subir archivos"></label><label class="b">${ic('cam')}Foto<input type="file" accept="image/*" capture="environment" data-in style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Tomar foto"></label><button class="b" data-nota data-uso="Nota o enlace">${ic('not')}Nota</button></div>`;
+function cuerpo(){const q=norm(S.q.trim());if(q){const ok=t=>q.split(/\s+/).every(w=>norm(t).includes(w)),P=proyectos().filter(p=>ok(p.nombre+' '+(p.que||''))),A=Object.values(D.archivos).filter(x=>ok([x.nombre,x.ext,x.texto,x.url,TIPOS[x.tipo],D.proyectos[x.p]?.nombre].join(' '))).sort((a,b)=>b.fecha-a.fecha);
+  return P.map(p=>filaP(p,archivos(p.id))).join('')+A.map(x=>fila(x,1)).join('')||'<p class="nota">Nada con ese texto.</p>'}
+ const s=archivos('');return(s.length?`<h2>Por ubicar <span>${s.length}</span></h2>`+filaP({id:'',nombre:'Sin proyecto'},s):'')+[...GRUPOS,...new Set(proyectos().map(p=>p.grupo).filter(g=>!GRUPOS.includes(g)))].map(g=>{const l=proyectos().filter(p=>p.grupo==g);return l.length?`<h2>${E(g||'Sin grupo')} <span>${l.length}</span></h2>`+l.map(p=>filaP(p,archivos(p.id))).join(''):''}).join('')}
+const VI={
+ini(){return['Paralelos',botones()+`<input type="search" id="q" style="margin-top:12px" placeholder="Buscar proyecto o archivo" aria-label="Buscar" autocomplete="off" value="${E(S.q)}"><div id="res">${cuerpo()}</div><div class="bts" style="margin-top:20px"><button class="b" data-nuevo data-uso="Nuevo proyecto">${ic('mas')}Nuevo proyecto</button></div>`]},
+pro(id){const p=D.proyectos[id],l=archivos(id);if(!p&&id)return['Proyecto','<p class="nota">Este proyecto ya no existe. Lo que tenía quedó en Por ubicar.</p>'];
+ return[p?p.nombre:'Por ubicar',(p&&p.que?`<p class="nota" style="margin:0 0 12px">${E(p.que)}</p>`:'')+botones()+(l.length?Object.keys(TIPOS).map(t=>{const a=l.filter(x=>(TIPOS[x.tipo]?x.tipo:'doc')==t);if(!a.length)return'';
+  return`<h2>${TIPOS[t]} <span>${a.length}</span></h2>`+(t=='imagen'?`<div class="g">${a.map(x=>`<div><button class="im" data-ver="${E(x.id)}" data-uso="Abrir archivo" aria-label="${E(x.nombre)}">${x.mini?icoDe(x):`<span>${E(x.nombre)}</span>`}</button><button class="mn" data-op="${E(x.id)}" aria-label="Opciones del archivo"><i>${ic('pun')}</i></button>${marca(x)?`<span class="ps">${marca(x)}</span>`:''}</div>`).join('')}</div>`:a.map(x=>fila(x)).join(''))}).join(''):'<p class="nota" style="margin-top:20px">Todavía no hay nada aquí. En el PC también puedes arrastrar los archivos o pegar una imagen con Ctrl+V.</p>')]},
+aju(){const u=+ls('paralelos_ok')||0,n=Object.values(D.archivos).filter(porSubir).length;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span id="estTx">${E(estado())}</span></li><li><span>Archivos por subir</span><span>${n}</span></li><li><span>Última conexión</span><span>${u?new Date(u).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Nunca'}</span></li><li><span>Espacio usado</span><span>${peso(Object.values(D.archivos).reduce((s,x)=>s+(x.tam||0),0))}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
+ <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="bts"><input type="password" id="llave" style="flex:3;min-width:0;width:auto" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
+ <h2>Compartir desde WhatsApp u otra app</h2><p class="nota">Con la app instalada en el celular: Compartir, luego Paralelos, y escoges el proyecto. Si Paralelos no sale en la lista, instálala desde Chrome.</p>
+ <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Oscuro</button></div><p class="nota" style="margin-top:24px">Paralelos ${VERSION}</p>`]}};
+
+/* ---------- Navegación: archivo o ventana → proyecto → inicio → cerrar ---------- */
+let pila=[{v:'ini'}],hist=0,salto=false;const cur=()=>pila[pila.length-1];
+function syncHist(){const n=pila.length-1;if(n>hist){while(hist<n){hist++;history.pushState({n:hist},'')}}else if(n<hist){salto=true;history.go(n-hist);hist=n}}
+addEventListener('popstate',e=>{if(salto){salto=false;return}if(!$('#velo').hidden){cierra();history.pushState({n:hist},'');return}if(!$('#ver').hidden){cierraVer();history.pushState({n:hist},'');return}const n=(e.state&&e.state.n)||0;hist=n;pila=pila.slice(0,n+1);pintar();scrollTo(0,cur().y||0)});
+const ir=x=>{const i=x.indexOf(':'),n=i<0?{v:x}:{v:x.slice(0,i),id:x.slice(i+1)};if(cur().v==n.v&&cur().id===n.id)return;cur().y=scrollY;pila.push(n);pintar();scrollTo(0,0)};
+let listo=false;
+function pintar(){const c=cur(),[t,h]=listo||c.v=='aju'?VI[c.v](c.id):['Paralelos','<p class="nota">Cargando…</p>'];S.vista={ini:'inicio',pro:'proyecto',aju:'ajustes'}[c.v];
+ $('#cab').innerHTML=`${pila.length>1?`<button class="ic" data-at aria-label="Atrás">${ic('at')}</button>`:''}<h1>${E(t)}</h1>${c.v=='pro'&&c.id?`<button class="ic" data-edi="${E(c.id)}" aria-label="Editar proyecto">${ic('edi')}</button>`:''}${c.v=='ini'?`<button class="ic" data-luna aria-label="Modo oscuro">${ic('lun')}</button>`:''}${Solicitudes.boton()}${c.v=='aju'?'':`<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}<i class="punto"></i></button>`}`;
+ $('#m').innerHTML=h;ponEst();minis();syncHist();if(listo)ls('paralelos_lugar',JSON.stringify({t:Date.now(),pila:pila.map(x=>({v:x.v,id:x.id}))}))}
+let pend=false;const ocupado=()=>/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)&&!document.activeElement.matches('[type=file]');
+function suave(){if(!listo)return;if(ocupado()){pend=true;return}pend=false;const y=scrollY;pintar();scrollTo(0,y)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)suave()},300));
+let tm;function aviso(t,d){const a=$('#aviso');a.innerHTML=`<span>${E(t)}</span>${d?'<button data-uso="Deshacer">Deshacer</button>':''}`;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,d?8000:4000);if(d)a.querySelector('button').onclick=e=>{e.stopPropagation();a.hidden=true;d()}}
+let alCerrar=null;function velo(h,f){const v=$('#velo');v.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;v.hidden=false;alCerrar=f||null}
+const cierra=()=>{$('#velo').hidden=true;$('#velo').innerHTML='';const f=alCerrar;alCerrar=null;f&&f();if(pend)suave()};
+
+/* ---------- Ventanas ---------- */
+const optP=s=>`<option value="">Por ubicar</option>`+proyectos().map(p=>`<option value="${E(p.id)}" ${p.id==s?'selected':''}>${E(p.nombre)}</option>`).join('');
+let llega=null;/* {fs, texto, hecho} lo que espera proyecto */
+function escoger(x){llega=x;const u=ls('paralelos_ultimo'),l=proyectos().sort((a,b)=>(b.id==u)-(a.id==u));velo(`<h3>¿A qué proyecto va?</h3><p class="nota">${x.fs.length?E(x.fs.length==1?x.fs[0].name:x.fs.length+' archivos'):E(x.texto.slice(0,120))}</p><button class="op m" data-a="" data-uso="Por ubicar">Decidir después</button>${l.map(p=>`<button class="op" data-a="${E(p.id)}" data-uso="Escoger proyecto">${E(p.nombre)}</button>`).join('')}<label class="c" for="np">O crea uno nuevo</label><div class="bts" style="margin-top:0"><input type="text" id="np" style="flex:3;min-width:0;width:auto" autocomplete="off"><button class="b" data-anuevo>Crear</button></div>`,()=>{const y=llega;llega=null;y&&y.hecho&&y.hecho()})}
+async function entregar(p){const x=llega;llega=null;cierra();let ok=true;if(x.fs.length)ok=await agregar(x.fs,p);else ok=await ponNota(p,'',x.texto,'');x.hecho&&x.hecho();if(ok&&cur().v=='ini'&&p)ir('pro:'+p)}
+const recibir=fs=>{fs=[...fs];if(!fs.length)return;cur().v=='pro'?agregar(fs,cur().id):escoger({fs})};
+function edProyecto(p){velo(`<h3>${p?'Editar proyecto':'Nuevo proyecto'}</h3><label class="c" for="pn">Nombre</label><input type="text" id="pn" autocomplete="off" value="${E(p?.nombre)}"><label class="c" for="pg">Grupo</label><select id="pg">${GRUPOS.map(g=>`<option ${g==p?.grupo?'selected':''}>${g}</option>`).join('')}</select><label class="c" for="pq">Qué es</label><textarea id="pq">${E(p?.que)}</textarea><div class="bts">${p?`<button class="b" data-pdel="${E(p.id)}">Borrar</button>`:'<button class="b" data-no>Cancelar</button>'}<button class="b pri" data-pok="${E(p?.id)}">Guardar</button></div>`);if(!p)$('#pn').focus()}
+function edNota(x){velo(`<h3>${x?'Editar nota':'Nota o enlace'}</h3><label class="c" for="nt">Título (opcional)</label><input type="text" id="nt" autocomplete="off" value="${E(x?.nombre)}"><label class="c" for="nx">Escribe, dicta o pega un enlace</label><textarea id="nx">${E([x?.texto,x?.url&&!(x.texto||'').includes(x.url)?x.url:''].filter(Boolean).join('\n'))}</textarea>${x||cur().v=='pro'?'':`<label class="c" for="np2">Proyecto</label><select id="np2">${optP(ls('paralelos_ultimo'))}</select>`}<div class="bts"><button class="b" data-no>Cancelar</button><button class="b pri" data-nok="${E(x?.id)}">Guardar</button></div>`);$('#nx').focus()}
+function opciones(x){velo(`<h3>${E(x.nombre)}</h3><p class="nota">${x.tipo=='nota'?'Nota':E((x.ext||'').toUpperCase())+' · '+peso(x.tam)} · ${dia(x.fecha)}${x.por=='claude'?' · lo subió Claude':''}${malos[x.id]?' · GitHub no lo recibió':''}</p><label class="c" for="on">Nombre</label><input type="text" id="on" autocomplete="off" value="${E(x.nombre)}"><label class="c" for="op">Proyecto</label><select id="op">${optP(x.p)}</select>${x.tipo=='nota'?'':`<label class="c" for="ot">Sección</label><select id="ot">${Object.entries(TIPOS).filter(t=>t[0]!='nota').map(([k,v])=>`<option value="${k}" ${k==x.tipo?'selected':''}>${v}</option>`).join('')}</select>`}<div class="bts"><button class="b" data-odel="${E(x.id)}">Borrar</button>${x.tipo=='nota'?`<button class="b" data-oed="${E(x.id)}">Editar</button>`:`<button class="b" data-com="${E(x.id)}">${puede()?'Compartir':'Descargar'}</button>`}<button class="b pri" data-ook="${E(x.id)}">Guardar</button></div>`)}
+const puede=()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['a'],'a.pdf',{type:'application/pdf'})]})}catch(e){return false}};
+async function compartir(x){try{const b=await conTipo(x),n=x.nombre+(x.ext?'.'+x.ext:''),f=new File([b],n,{type:b.type});if(puede()&&navigator.canShare({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name=='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){aviso(sinArchivo(e))}}
+const sinArchivo=e=>e instanceof TypeError?'Sin señal. Este archivo no se ha abierto antes en este aparato.':e.message;
+
+/* ---------- Ver ---------- */
+let vz=null,vu='';function cierraVer(){$('#ver').hidden=true;$('#ver').innerHTML='';vz=null;if(vu)URL.revokeObjectURL(vu);vu='';if(pend)suave()}
+function lupa(z,o,w,h){z.classList.add('z');z.replaceChildren(o);const W=z.clientWidth,A=z.clientHeight,k0=Math.min(W/w,A/h);let k=k0,x=(W-w*k)/2,y=(A-h*k)/2;const P=new Map,q=()=>o.style.transform=`translate(${x}px,${y}px) scale(${k})`,zoom=(f,cx,cy)=>{const n=Math.max(k0,Math.min(k0*14,k*f));x=cx-(cx-x)*n/k;y=cy-(cy-y)*n/k;k=n;q()},en=e=>{const r=z.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};q();
+ z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);P.set(e.pointerId,en(e))};z.onpointerup=z.onpointercancel=e=>P.delete(e.pointerId);z.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.16:1/1.16,...en(e))};z.ondblclick=e=>zoom(k>k0*1.5?k0/k:3,...en(e));
+ z.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=en(e);if(P.size==1){x+=n[0]-o[0];y+=n[1]-o[1];q()}else{const f=[...P.values()].find(p=>p!==o);x+=(n[0]-o[0])/2;y+=(n[1]-o[1])/2;zoom(Math.hypot(n[0]-f[0],n[1]-f[1])/(Math.hypot(o[0]-f[0],o[1]-f[1])||1),(n[0]+f[0])/2,(n[1]+f[1])/2)}P.set(e.pointerId,n)}}
+async function ver(id){const x=D.archivos[id];if(!x)return;const v=$('#ver'),L=cur().v=='pro'?archivos(cur().id).filter(y=>y.tipo==x.tipo&&y.tipo!='nota'):[],i=L.findIndex(y=>y.id==id),pag=(a,s,t,at)=>`<button class="ic" ${a} aria-label="${t}">${ic(s)}</button>`;if(vu)URL.revokeObjectURL(vu);vu='';v.hidden=false;
+ const sig=esImg(x.ext)&&L.length>1&&i>=0;
+ v.innerHTML=`<div class="bar"><button class="ic" data-cv aria-label="Cerrar">${ic('at')}</button><span id="vt">${E(x.nombre)}</span><i id="hj" style="display:flex">${sig?pag(`data-ver="${E(L[(i+L.length-1)%L.length].id)}"`,'at','Anterior')+pag(`data-ver="${E(L[(i+1)%L.length].id)}"`,'sg','Siguiente'):''}</i>${x.tipo=='nota'?'':pag(`data-com="${E(x.id)}"`,'com','Compartir o descargar')}${pag(`data-op="${E(x.id)}"`,'pun','Opciones del archivo')}</div><div class="lz"><div class="cg">Abriendo…</div></div>`;
+ const z=vz=v.querySelector('.lz'),mi=()=>vz===z;
+ if(x.tipo=='nota'){z.innerHTML=`<pre>${E(x.texto)}${x.url?`${x.texto?'\n\n':''}<a href="${E(x.url)}" target="_blank" rel="noopener noreferrer" style="color:#c2410c">${E(x.url)}</a>`:''}</pre>`;return}
+ try{const b=await conTipo(x);if(!mi())return;
+  if(x.ext=='pdf'){const d=await pdf(b);let n=1;const va=async()=>{const c=await hoja(d,n,3000);if(!mi())return;lupa(z,c,c.width,c.height);$('#vt').textContent=x.nombre+(d.numPages>1?` · hoja ${n} de ${d.numPages}`:'')};
+   if(d.numPages>1){$('#hj').innerHTML=pag('data-hoja','at','Hoja anterior')+pag('data-hoja','sg','Hoja siguiente');$('#hj').querySelectorAll('button').forEach((q,j)=>q.onclick=()=>{n=(n-1+(j?1:d.numPages-1))%d.numPages+1;va()})}return await va()}
+  vu=URL.createObjectURL(b);
+  if(esImg(x.ext)){const im=new Image;im.alt=x.nombre;im.src=vu;await im.decode().catch(()=>{});if(mi())lupa(z,im,im.naturalWidth||800,im.naturalHeight||800);if(!im.naturalWidth){im.style.width=im.style.height='800px'}return}
+  if(/^html?$/.test(x.ext)){const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title=x.nombre;f.srcdoc=await b.text();return z.replaceChildren(f)}/* sin acceso a la llave ni a los datos */
+  if(/^video|^audio/.test(b.type)){const m=document.createElement(b.type.slice(0,5));m.controls=true;m.src=vu;return z.replaceChildren(m)}
+  if(/^(txt|md|csv|json|xml|py|js|ino|yaml|yml)$/.test(x.ext)){const p=document.createElement('pre');p.textContent=await b.text();return z.replaceChildren(p)}
+  z.innerHTML=`<div class="cg"><p>Los archivos ${E((x.ext||'').toUpperCase())} no se ven aquí. Ábrelo con su programa.</p><button class="b pri" style="background:#c2410c;color:#fff" data-com="${E(x.id)}">${puede()?'Abrir con otra app':'Descargar'}</button></div>`}
+ catch(e){if(mi())z.innerHTML=`<div class="cg">${E(sinArchivo(e))}</div>`}}
+
+/* ---------- Toques ---------- */
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b){if(ev.target.id=='velo')cierra();return}const d=b.dataset;
+ if(d.ir)ir(d.ir);else if('at'in d)history.back();else if('no'in d)cierra();else if('cv'in d)cierraVer();
+ else if(d.ver)ver(d.ver);else if(d.op)opciones(D.archivos[d.op]);else if(d.com)compartir(D.archivos[d.com]);
+ else if('nuevo'in d)edProyecto();else if(d.edi)edProyecto(D.proyectos[d.edi]);else if('nota'in d)edNota();
+ else if('a'in d)entregar(d.a);
+ else if('anuevo'in d){const n=$('#np').value.trim();if(!n)return $('#np').focus();const p=await poner('proyectos',{id:nid('p'),nombre:n,grupo:GRUPOS[1],que:''});entregar(p.id)}
+ else if('pok'in d){const n=$('#pn').value.trim();if(!n)return $('#pn').focus();const p={...(D.proyectos[d.pok]||{id:nid('p')}),nombre:n,grupo:$('#pg').value,que:$('#pq').value.trim()};await poner('proyectos',p);cierra();d.pok?pintar():ir('pro:'+p.id)}
+ else if(d.pdel){const p=D.proyectos[d.pdel],n=archivos(p.id).length,u=await borrar('proyectos',p);cierra();pila=[{v:'ini'}];pintar();aviso(`Borrado ${p.nombre}`+(n?`. Lo que tenía quedó en Por ubicar`:''),u)}
+ else if('nok'in d){const t=$('#nx').value,x=D.archivos[d.nok],p=cur().v=='pro'?cur().id:$('#np2')?.value||'';if(!t.trim()&&!$('#nt').value.trim())return $('#nx').focus();const nt=$('#nt').value;cierra();if(x){const u=enlace(t);await poner('archivos',{...x,nombre:nt.trim()||x.nombre,texto:t.trim()==u?'':t.trim(),url:u});if(!$('#ver').hidden)ver(x.id);suave()}else ponNota(p,nt,t,'')}
+ else if(d.oed)edNota(D.archivos[d.oed]);
+ else if(d.ook){const x=D.archivos[d.ook];await poner('archivos',{...x,nombre:$('#on').value.trim()||x.nombre,p:$('#op').value,tipo:$('#ot')?.value||x.tipo});cierra();if(!$('#ver').hidden)$('#vt').textContent=D.archivos[x.id].nombre;suave()}
+ else if(d.odel){const x=D.archivos[d.odel],u=await borrar('archivos',x);cierra();cierraVer();suave();aviso('Borrado '+x.nombre,u)}
+ else if('sync'in d){b.textContent='Sincronizando…';for(const k in malos)delete malos[k];await sincronizar();pintar()}
+ else if('llave'in d){const v=$('#llave').value.trim();if(!v)return $('#llave').focus();await pon('llave',v);document.activeElement.blur();S.est='ok';await sincronizar();pintar();aviso(S.est=='ok'?'Llave guardada':estado())}
+ else if('luna'in d)tono(document.documentElement.dataset.tema=='taupe'?'':'taupe');else if('tono'in d)tono(d.tono);
+ else if('inst'in d&&window.instEv)window.instEv.prompt()});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#res').innerHTML=cuerpo();minis()}});
+document.addEventListener('change',e=>{if('in'in e.target.dataset){const f=[...e.target.files];e.target.value='';e.target.blur();recibir(f)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('#velo').hidden)cierra();else if(!$('#ver').hidden)cierraVer()}if(e.key=='Enter'&&e.target.id=='np')$('[data-anuevo]').click();if(e.key=='Enter'&&e.target.id=='pn')$('[data-pok]').click()});
+/* PC: arrastrar y pegar */
+const conA=e=>[...(e.dataTransfer?.types||[])].includes('Files');let sale;
+addEventListener('dragover',e=>{if(!conA(e))return;e.preventDefault();$('#suelta').hidden=false;clearTimeout(sale);sale=setTimeout(()=>$('#suelta').hidden=true,250)});
+addEventListener('drop',e=>{if(!conA(e))return;e.preventDefault();$('#suelta').hidden=true;recibir(e.dataTransfer.files)});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){if($('#solV')&&!$('#solV').hidden)return;e.preventDefault();recibir(f.map(x=>x.name=='image.png'?new File([x],`Pegado ${new Date().toLocaleDateString('es-CO').replace(/\//g,'-')}.png`,{type:x.type}):x))}});
+const tono=t=>{document.documentElement.dataset.tema=t;ls('paralelos_tono',t);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.instEv=e;$('#inst').innerHTML=`<div class="inst"><span>Instálala para compartir desde WhatsApp</span><button class="b pri" style="flex:none" data-inst>Instalar</button></div>`});addEventListener('appinstalled',()=>$('#inst').innerHTML='');
+document.addEventListener('visibilitychange',()=>sincronizar());addEventListener('pagehide',()=>{if(tSub)sincronizar()});addEventListener('online',()=>sincronizar());
+setInterval(()=>{if(document.visibilityState=='visible')sincronizar()},60000);
+
+/* Lo que llegó por Compartir → Paralelos. Se borra de la entrada solo cuando ya quedó guardado o se descarta. */
+async function entrada(){if(demo||!window.caches)return;const c=await caches.open('paralelos-entrada'),ks=await c.keys();if(!ks.length)return;const fs=[];let texto='';for(const k of ks){const r=await c.match(k);if(r.headers.get('x-texto'))texto+=(texto?'\n':'')+await r.text();else fs.push(new File([await r.blob()],decodeURIComponent(r.headers.get('x-nombre')),{type:r.headers.get('x-tipo')}))}
+ escoger({fs,texto,hecho:()=>ks.forEach(k=>c.delete(k))})}
+/* ---------- Prueba (?demo): inventado, no guarda ---------- */
+const demoDatos=()=>{const p=(id,nombre,grupo,que)=>({id,nombre,grupo,que,mod:1}),a=(id,p,tipo,nombre,ext,o)=>({id,p,tipo,nombre,ext,tam:842000,ruta:'demo/'+id+'.'+ext,fecha:Date.now()-864e5*id.length*id.charCodeAt(1)/20,mod:1,...o});
+ const P=[p('l','Lámpara de prueba','Cosas personales','Lámpara de mesa que prende con un chasquido.'),p('n','App de prueba','Herramientas de trabajo','Libretas con fotos y dictado.'),p('s','Banco plegable','Proyectos nuevos','')],A=[a('a1','l','plano','Lámpara base V1','png',{mini:'demo/a1.png'}),a('b2','l','imagen','Referencia madera','jpg',{mini:'demo/b2.jpg'}),a('c3','l','imagen','Prueba de luz','jpg',{mini:'demo/c3.jpg'}),a('d4','l','doc','Ficha del sensor','xlsx'),a('e5','l','nota','Video del montaje','',{texto:'Ver desde el minuto 3',url:'https://example.com/video',ruta:''}),a('f6','','imagen','Sin ubicar','jpg',{mini:'demo/f6.jpg'}),a('g7','n','doc','Notas','xlsx')],o=l=>Object.fromEntries(l.map(x=>[x.id,x]));return{proyectos:o(P),archivos:o(A),borrados:{}}};
+async function demoImg(r){if(mem['blob:'+r])return mem['blob:'+r];const c=document.createElement('canvas'),n=r.charCodeAt(5);c.width=900;c.height=640;const x=c.getContext('2d');x.fillStyle=n==97?'#fff':`hsl(${n*47%360} 35% 62%)`;x.fillRect(0,0,900,640);x.strokeStyle='#1d1b18';x.lineWidth=5;x.strokeRect(150,110,600,420);x.strokeRect(330,110,240,420);return aBlob(c,.8)}
+
+(async()=>{tono(ls('paralelos_tono')||'');history.replaceState({n:0},'',location.pathname+(demo?'?demo':''));pintar();await abrir();
+ if(demo)claude=demoDatos();else{try{mios=bien(await lee('mios'));claude=bien(await lee('claude'));quitar=await lee('quitar')||[];if(DB)for(const k of await tx('readonly',s=>s.getAllKeys()))if(String(k).startsWith('blob:')){const b=await lee(k);PB.set(k.slice(5),b?b.size:0)}}catch(e){}}
+ armar();try{const l=JSON.parse(ls('paralelos_lugar'));if(!demo&&l&&Date.now()-l.t<432e5&&l.pila[0].v=='ini'&&l.pila.every(x=>VI[x.v]))pila=l.pila}catch(e){}
+ const hay=demo||Object.keys(D.proyectos).length;if(hay){listo=true;pintar()}const s=sincronizar();if(hay)entrada();await s;if(!hay){listo=true;pintar();entrada()}
+ if(!demo&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(!demo&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
+</script></body></html>
