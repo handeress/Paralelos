@@ -55,7 +55,7 @@ label.c{display:block;font-size:14px;color:var(--gris);margin:12px 0 4px}
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><div id="ver" hidden></div><div id="velo" hidden></div><div id="aviso" role="status" hidden></div><div id="suelta" hidden>Suelta los archivos aquí</div>
 <script>
-const VERSION='1.3',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
+const VERSION='1.4',API='https://api.github.com/repos/handeress/Bitacora-datos',APP='paralelos/app/datos.json',CLA='paralelos/claude/datos.json',MAX=40*1048576,demo=/[?&]demo/.test(location.search);
 const GRUPOS=['Herramientas de trabajo','Proyectos nuevos','Cosas personales'],TIPOS={plano:'Planos',imagen:'Imágenes','3d':'3D',doc:'Documentos',nota:'Notas y enlaces'};
 const I={at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',mas:'<path d="M12 5v14M5 12h14"/>',sub:'<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',not:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',pun:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',com:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',car:'<path d="M3 6h6l2 2h10v11H3z"/>',edi:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;

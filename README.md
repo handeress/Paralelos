@@ -16,3 +16,4 @@ App para guardar planos, imágenes, 3D, documentos, notas y enlaces de los proye
 - 1.1 (27/12/2026): buzón para otra IA y botón que copia el texto para pegarle.
 - 1.2 (27/12/2026): sin el botón que copiaba el texto para otra IA (lo pidió Andrés); el buzón sigue y sus instrucciones están en `paralelos/entrada/LEEME.md`.
 - 1.3 (27/12/2026): buzón en un repositorio privado aparte, para que la otra IA no necesite permiso sobre los datos; su estado se ve en Ajustes.
+- 1.4 (28/12/2026): el registro de uso cuenta solo tiempo activo.
